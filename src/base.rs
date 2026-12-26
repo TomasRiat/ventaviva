@@ -1,10 +1,11 @@
 //! Un SQLite con documentos JSON por colección.
 use crate::lugares;
 use crate::util::{Obj, Res, ahora};
-use rusqlite::{Connection, OptionalExtension, params};
+use rusqlite::{Connection, ErrorCode, OptionalExtension, params};
 use serde_json::{Value, json};
+use std::path::Path;
 use std::sync::Mutex;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 static UNO: Mutex<()> = Mutex::new(()); // quien lee, cambia y guarda lo hace de a uno
 
@@ -13,17 +14,34 @@ pub fn conectar() -> Res<Connection> {
     if let Some(p) = archivo.parent() {
         std::fs::create_dir_all(p).map_err(|e| e.to_string())?;
     }
-    let abrir = || -> rusqlite::Result<Connection> {
-        let c = Connection::open(&archivo)?;
-        c.busy_timeout(Duration::from_secs(30))?;
-        c.pragma_update(None, "journal_mode", "WAL")?;
-        c.execute_batch(
-            "CREATE TABLE IF NOT EXISTS docs (col TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1, actualizado TEXT NOT NULL, PRIMARY KEY (col, id));
-             CREATE TABLE IF NOT EXISTS registro (n INTEGER PRIMARY KEY AUTOINCREMENT, fecha TEXT NOT NULL, tipo TEXT NOT NULL, texto TEXT NOT NULL);",
-        )?;
-        Ok(c)
-    };
-    abrir().map_err(|e| format!("no se pudo abrir la base {}: {e}", archivo.display()))
+    abrir(&archivo).map_err(|e| format!("no se pudo abrir la base {}: {e}", archivo.display()))
+}
+
+/// La primera vez, varios la preparan a la par y SQLite no espera para pasar a WAL: se vuelve a probar.
+fn abrir(archivo: &Path) -> rusqlite::Result<Connection> {
+    let fin = Instant::now() + Duration::from_secs(10);
+    loop {
+        match preparar(archivo) {
+            Err(e)
+                if e.sqlite_error_code() == Some(ErrorCode::DatabaseBusy)
+                    && Instant::now() < fin =>
+            {
+                std::thread::sleep(Duration::from_millis(20));
+            }
+            r => return r,
+        }
+    }
+}
+
+fn preparar(archivo: &Path) -> rusqlite::Result<Connection> {
+    let c = Connection::open(archivo)?;
+    c.busy_timeout(Duration::from_secs(30))?;
+    c.pragma_update(None, "journal_mode", "WAL")?;
+    c.execute_batch(
+        "CREATE TABLE IF NOT EXISTS docs (col TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1, actualizado TEXT NOT NULL, PRIMARY KEY (col, id));
+         CREATE TABLE IF NOT EXISTS registro (n INTEGER PRIMARY KEY AUTOINCREMENT, fecha TEXT NOT NULL, tipo TEXT NOT NULL, texto TEXT NOT NULL);",
+    )?;
+    Ok(c)
 }
 
 fn bien<T>(r: rusqlite::Result<T>) -> Res<T> {
@@ -201,5 +219,26 @@ mod pruebas {
             v,
             json!({"a": 1, "redes": {"ig": {"estado": "y"}, "fb": 2}, "b": {"c": 3}})
         );
+    }
+
+    #[test]
+    fn se_crea_aunque_lleguen_todos_juntos() {
+        for vuelta in 0..20 {
+            let carpeta =
+                std::env::temp_dir().join(format!("ventaviva-{}-{vuelta}", std::process::id()));
+            std::fs::create_dir_all(&carpeta).unwrap();
+            let archivo = carpeta.join("x.db");
+            let errores: Vec<String> = std::thread::scope(|s| {
+                let hilos: Vec<_> = (0..16)
+                    .map(|_| s.spawn(|| abrir(&archivo).map(drop)))
+                    .collect();
+                hilos
+                    .into_iter()
+                    .filter_map(|h| h.join().unwrap().err().map(|e| e.to_string()))
+                    .collect()
+            });
+            let _ = std::fs::remove_dir_all(&carpeta);
+            assert!(errores.is_empty(), "vuelta {vuelta}: {errores:?}");
+        }
     }
 }
