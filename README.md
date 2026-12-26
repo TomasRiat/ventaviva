@@ -1,6 +1,6 @@
 <p align="center"><img src="iconos/icono.png" width="96" alt=""></p>
 <h1 align="center">Ventaviva</h1>
-<p align="center">Cuánto vendiste de verdad, cuánto gastaste en anuncios y qué conviene tocar.<br>Un programa para Windows que corre en tu PC.</p>
+<p align="center">Cuánto vendiste de verdad, cuánto gastaste en anuncios y qué conviene tocar.<br>Un programa para Windows que corre en tu PC.<br><a href="https://tomasriat.github.io/ventaviva/">Conocelo en la web</a></p>
 
 ![Resumen con un negocio de ejemplo](documentos/capturas/resumen.png)
 

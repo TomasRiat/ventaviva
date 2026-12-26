@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ventaviva: cuánto te queda de verdad</title>
+<meta name="description" content="Programa gratis para Windows que junta tus ventas de Impultienda con tu gasto en Meta Ads y te muestra lo que te queda. De código abierto.">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="canonical" href="https://tomasriat.github.io/ventaviva/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://tomasriat.github.io/ventaviva/">
+<meta property="og:title" content="Ventaviva: cuánto te queda de verdad">
+<meta property="og:description" content="Tus ventas de Impultienda y tu gasto en Meta, en un solo lugar. Gratis y de código abierto.">
+<meta property="og:image" content="https://tomasriat.github.io/ventaviva/img/tarjeta.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icono-32.png">
+<link rel="preload" href="fuentes/bebas-neue-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra">
+  <a class="marca" href="#inicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 13l12 22 11-20"/><circle cx="37" cy="10" r="4.5"/></svg>Ventaviva</a>
+  <nav aria-label="Secciones">
+    <a href="#responde">Qué responde</a>
+    <a href="#instalar">Instalar</a>
+    <a href="#dudas">Dudas</a>
+    <a href="https://github.com/TomasRiat/ventaviva">GitHub</a>
+  </nav>
+</header>
+
+<main id="contenido">
+  <section class="portada" id="inicio">
+    <div>
+      <h1>Cuánto te queda <span>de verdad</span></h1>
+      <p class="bajada">Ventaviva junta lo que cobrás en Impultienda con lo que gastás en Meta y te muestra lo que queda. Es un programa para Windows, gratis y de código abierto.</p>
+      <div class="acciones">
+        <a class="boton" href="https://github.com/TomasRiat/ventaviva/releases/latest">Descargar para Windows</a>
+        <a class="link" href="https://github.com/TomasRiat/ventaviva">Ver el código</a>
+      </div>
+      <p class="chico">Trae un negocio de ejemplo: podés probarlo sin conectar nada.</p>
+    </div>
+    <figure class="cuenta" aria-labelledby="cuenta-t">
+      <figcaption id="cuenta-t">Una semana del negocio de ejemplo, en dólares</figcaption>
+      <dl>
+        <div class="entra"><dt>Vendido</dt><dd>1.601</dd><i style="--d:0%;--w:100%"></i></div>
+        <div class="sale"><dt>Anuncios</dt><dd>−738</dd><i style="--d:53.9%;--w:46.1%"></i></div>
+        <div class="sale"><dt>Comisiones de cobro</dt><dd>−120</dd><i style="--d:46.4%;--w:7.5%"></i></div>
+        <div class="sale"><dt>Impultienda y gastos fijos</dt><dd>−47</dd><i style="--d:43.5%;--w:2.9%"></i></div>
+        <div class="queda"><dt>Te queda</dt><dd>697</dd><i style="--d:0%;--w:43.5%"></i></div>
+      </dl>
+    </figure>
+  </section>
+
+  <section class="pantalla" aria-label="El panel">
+    <picture><source media="(max-width: 600px)" srcset="img/negocio-cel.webp" width="860" height="1080"><img src="img/negocio.webp" width="1860" height="1200" alt="Resumen de Ventaviva: facturado, gasto en anuncios, ganancia, retorno y alertas de la semana"></picture>
+  </section>
+
+  <section class="responde" id="responde">
+    <h2>Preguntas que Meta y tu tienda no contestan por separado</h2>
+    <p class="entrada">Meta sabe cuánto gastaste. Impultienda sabe cuánto cobraste. Ventaviva une las ventas con los anuncios que las trajeron.</p>
+
+    <article>
+      <div><h3>¿Qué anuncio gasta y no vende?</h3><p>Cada anuncio aparece con sus cobros reales y una señal: ganador, para mirar o flojo. También ves qué estilo rinde más: videos, imágenes o el que vos definas.</p></div>
+      <picture><source media="(max-width: 600px)" srcset="img/anuncios-cel.webp" width="860" height="1080"><img loading="lazy" src="img/anuncios.webp" width="1860" height="1200" alt="Galería de anuncios con ventas, gasto y retorno de cada uno"></picture>
+    </article>
+    <article>
+      <div><h3>¿Sirvió subir el precio?</h3><p>Compara los 7 días de antes con los 7 de después de cada cambio en anuncios, precios o páginas. Si hubo pocas ventas para saberlo, te lo dice.</p></div>
+      <picture><source media="(max-width: 600px)" srcset="img/cambios-cel.webp" width="860" height="1080"><img loading="lazy" src="img/cambios.webp" width="1860" height="1200" alt="Lista de cambios con los números de la semana anterior y la siguiente"></picture>
+    </article>
+    <article>
+      <div><h3>¿Dónde conviene anunciar?</h3><p>Un globo con el gasto y las compras por país. Tocás uno y ves sus provincias, sus anuncios y en qué paso se pierde la gente.</p></div>
+      <picture><source media="(max-width: 600px)" srcset="img/mapa-cel.webp" width="860" height="1080"><img loading="lazy" src="img/mapa.webp" width="1860" height="1200" alt="Globo terráqueo con los países coloreados según el gasto en anuncios"></picture>
+    </article>
+    <article>
+      <div><h3>¿Qué hago ahora?</h3><p>Claude lee tus números ya calculados y propone pocos cambios: qué se ve, qué hacer, el riesgo y cómo volver atrás. Los aplicás vos.</p></div>
+      <picture><source media="(max-width: 600px)" srcset="img/consejos-cel.webp" width="860" height="1080"><img loading="lazy" src="img/consejos.webp" width="1860" height="1200" alt="Consejos con su impacto, qué hacer y el riesgo"></picture>
+    </article>
+    <article>
+      <div><h3>¿A dónde se va la plata?</h3><p>Anuncios, comisiones de cada forma de cobro, la plataforma y tus gastos fijos. Y el retorno mínimo que necesitás para no perder.</p></div>
+      <picture><source media="(max-width: 600px)" srcset="img/ganancia-cel.webp" width="860" height="1080"><img loading="lazy" src="img/ganancia.webp" width="1860" height="1200" alt="Ganancia por día y desglose de comisiones y gastos"></picture>
+    </article>
+  </section>
+
+  <section class="charla" id="claude">
+    <div>
+      <h2>También se lo podés preguntar a Claude</h2>
+      <p>Ventaviva incluye su propio MCP, la conexión que usa Claude Code para leer otros programas. Preguntás con tus palabras y responde con los números guardados en tu PC. Solo puede leer.</p>
+      <p class="chico">Las respuestas de la muestra usan el negocio de ejemplo.</p>
+    </div>
+    <dl>
+      <dt>¿Cuánto me quedó esta semana?</dt>
+      <dd>Quedaron US$ 697 después de anuncios, comisiones y gastos. Vendiste US$ 1.601 y gastaste US$ 738 en anuncios.</dd>
+      <dt>¿Qué anuncio prendido gasta sin vender?</dt>
+      <dd>«Video delivery caro»: US$ 29,70 en 7 días y ninguna venta.</dd>
+    </dl>
+  </section>
+
+  <section class="instalar" id="instalar">
+    <h2>Instalarlo y conectar tus cuentas</h2>
+    <ol>
+      <li>
+        <h3>Bajá el instalador</h3>
+        <p>Está en <a href="https://github.com/TomasRiat/ventaviva/releases/latest">la última versión</a>, para Windows de 64 bits. Como no está firmado, Windows puede avisar que no conoce al autor. Si querés seguir, tocá «Más información» y «Ejecutar de todas formas».</p>
+      </li>
+      <li>
+        <h3>Mirá el ejemplo</h3>
+        <p>Al abrirlo, elegí «Ver un ejemplo con datos inventados». Vas a ver el programa completo sin conectar nada.</p>
+      </li>
+      <li>
+        <h3>Conectá lo tuyo</h3>
+        <p>Los datos llegan por <a href="https://code.claude.com/docs/es/setup">Claude Code</a>, que tiene que estar instalado y con tu cuenta. Pegá estas dos líneas en una terminal:</p>
+        <div class="orden"><pre><code>claude mcp add --scope user --transport http impultienda https://mcp.impultienda.ar/mcp
+claude mcp add --scope user --transport http meta-ads https://mcp.facebook.com/ads</code></pre><button type="button">Copiar</button></div>
+        <p>Después abrí <code>claude</code>, escribí <code>/mcp</code> y autorizá cada una en el navegador. En Ventaviva, la pestaña Ajustes te dice si quedó conectado.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="dudas" id="dudas">
+    <h2>Antes de instalarlo</h2>
+    <details open><summary>¿Cuánto cuesta?</summary><p>Ventaviva es gratis. Lo que se paga aparte es lo que usa: un plan o saldo de Claude, y el plan Max o Unlimited de Impultienda, que es el que habilita su conector. Como referencia, con 14 tiendas, una actualización cada 15 minutos y consejos dos veces por día, medimos un consumo de Claude equivalente a unos US$ 3 por día. La actualización automática viene apagada.</p></details>
+    <details><summary>¿Quién ve mis números?</summary><p>Se guardan en tu PC. No hay servidor nuestro, cuentas ni estadísticas de uso. Las consultas y los consejos pasan por tu Claude, con la política de privacidad de tu plan. Si conectás Telegram, los avisos pasan por Telegram.</p></details>
+    <details><summary>¿Puede cambiar algo en mis anuncios o en mi tienda?</summary><p>No. Solo hace consultas de lectura. Los consejos son propuestas y los aplicás vos.</p></details>
+    <details><summary>¿Sirve si no vendo por Impultienda?</summary><p>Todavía no. Por ahora lee Impultienda y, si hacés anuncios, Meta. Corre solo en Windows, muestra los montos en dólares y corta los días con la hora de Argentina.</p></details>
+    <details><summary>¿Puedo modificarlo?</summary><p>Sí. Tiene licencia MIT: podés usarlo, cambiarlo y compartirlo, manteniendo el aviso de autoría. Está hecho en Rust y la <a href="https://github.com/TomasRiat/ventaviva/blob/main/CONTRIBUIR.md">guía para contribuir</a> explica cómo correrlo sin cuentas.</p></details>
+  </section>
+
+  <section class="cierre">
+    <h2>Probalo con el negocio de ejemplo</h2>
+    <a class="boton" href="https://github.com/TomasRiat/ventaviva/releases/latest">Descargar para Windows</a>
+  </section>
+</main>
+
+<footer>
+  <p>Hecho por <a href="https://github.com/TomasRiat">Tomas Riat</a>. Licencia MIT. ¿Un error o una idea? <a href="https://github.com/TomasRiat/ventaviva/issues">Contalo en GitHub</a>, sin datos reales de tu negocio.</p>
+  <p>Proyecto independiente, no afiliado a Anthropic, Meta ni Impultienda. Los negocios y las ventas de las imágenes son inventados.</p>
+</footer>
+<script src="pagina.js"></script>
+</body>
+</html>

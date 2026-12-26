@@ -1,0 +1,90 @@
+@font-face { font-family: "Bebas Neue"; src: url(fuentes/bebas-neue-latin-1.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: "Source Sans 3"; src: url(fuentes/source-sans-3-latin-5.woff2) format("woff2"); font-weight: 200 900; font-display: swap }
+@font-face { font-family: "JetBrains Mono"; src: url(fuentes/jetbrains-mono-latin-3.woff2) format("woff2"); font-weight: 100 800; font-display: swap }
+
+:root {
+  color-scheme: light;
+  --tinta: #0B1F3A; --suave: #46597A; --cielo: #DCEBF8; --papel: #F6FAFE; --linea: #BCD2E8;
+  --azul: #1470AE; --celeste: #3FB4E6; --naranja: #D9651C;
+  --t-gigante: clamp(64px, 10.5vw, 148px); --t-grande: clamp(38px, 5vw, 64px); --t-medio: clamp(28px, 2.6vw, 36px);
+  --aire: clamp(72px, 10vw, 136px);
+}
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100% }
+body { font: 400 19px/1.55 "Source Sans 3", system-ui, sans-serif; color: var(--tinta); background: var(--papel); overflow-wrap: break-word }
+h1, h2, h3 { font-family: "Bebas Neue", Impact, sans-serif; font-weight: 400; line-height: .98; text-wrap: balance }
+h2 { font-size: var(--t-grande); max-width: 24ch }
+h3 { font-size: var(--t-medio); line-height: 1.02 }
+p { text-wrap: pretty }
+a { color: var(--azul); text-underline-offset: 3px }
+img { display: block; width: 100%; height: auto }
+code { font: .86em/1.6 "JetBrains Mono", ui-monospace, monospace }
+:focus-visible { outline: 3px solid var(--celeste); outline-offset: 3px; border-radius: 4px }
+.saltar { position: absolute; left: -999px } .saltar:focus { left: 16px; top: 16px; background: #fff; padding: 10px 16px; z-index: 2 }
+
+.barra, main > section, footer { width: min(1320px, 100%); margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px) }
+.barra { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 22px }
+.barra::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: clamp(1050px, 88vw, 1240px); background: linear-gradient(var(--cielo) 70%, var(--papel)) }
+.marca { display: flex; align-items: center; gap: 10px; font: 30px/1 "Bebas Neue", Impact, sans-serif; color: var(--tinta); text-decoration: none }
+.marca svg { width: 38px; fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round } .marca circle { fill: var(--celeste); stroke: none }
+nav { display: flex; gap: 6px 26px } nav a { color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 17px; padding-block: 8px } nav a:hover { text-decoration: underline }
+
+.portada { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 48px clamp(36px, 6vw, 96px); align-items: center; padding-block: clamp(28px, 5vw, 72px) clamp(48px, 6vw, 80px) }
+h1 { font-size: var(--t-gigante); line-height: .86 } h1 span { color: var(--azul); display: block }
+.bajada { font-size: clamp(20px, 1.7vw, 23px); line-height: 1.45; max-width: 36em; margin-top: 28px }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px }
+.boton { display: inline-block; background: var(--tinta); color: #fff; font-weight: 700; font-size: 20px; line-height: 1.2; text-decoration: none; padding: 18px 28px; border-radius: 12px; transition: transform .18s ease-out }
+.boton:hover { transform: translateY(-2px) } .boton:active { transform: none }
+.link { font-weight: 700; color: var(--tinta); padding-block: 10px }
+.chico { font-size: 17px; color: var(--suave); margin-top: 18px }
+
+.cuenta { background: var(--tinta); color: #fff; border-radius: 20px; padding: clamp(22px, 2.6vw, 36px) }
+.cuenta figcaption { color: #B9CCE4; font-size: 17px; margin-bottom: 14px }
+.cuenta dl > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 16px; padding-block: 10px }
+.cuenta dt { font-size: 18px } .cuenta dd { font: 32px/1 "Bebas Neue", Impact, sans-serif; font-variant-numeric: tabular-nums }
+.cuenta i { grid-column: 1 / -1; height: 14px; border-radius: 4px; width: var(--w); margin-left: var(--d); background: var(--celeste); transform-origin: left }
+.cuenta .sale i { background: #F08A45; transform-origin: right }
+.cuenta .queda { border-top: 1px solid #3A5276; margin-top: 10px; padding-top: 18px } .cuenta .queda dt { font-size: 21px; font-weight: 700 } .cuenta .queda dd { font-size: clamp(56px, 5.4vw, 80px); color: var(--celeste) }
+
+.pantalla img, .responde img { border-radius: 14px; box-shadow: 0 0 0 1px var(--linea), 0 24px 48px -28px #0B1F3A66 }
+
+.responde { padding-top: var(--aire) } .entrada { font-size: 21px; max-width: 34em; margin-top: 22px }
+.responde article { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 24px clamp(28px, 4vw, 64px); align-items: center; margin-top: clamp(48px, 6vw, 84px) }
+.responde article p { margin-top: 14px }
+
+.charla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px clamp(36px, 6vw, 96px); align-items: center; padding-block: var(--aire) }
+.charla p { margin-top: 20px; max-width: 34em }
+.charla dl { display: grid; gap: 14px }
+.charla dt, .charla dd { padding: 16px 22px; border-radius: 18px; max-width: 88% }
+.charla dt { justify-self: end; background: var(--azul); color: #fff; font-weight: 600; border-bottom-right-radius: 4px }
+.charla dd { background: var(--cielo); border-bottom-left-radius: 4px } .charla dd + dt { margin-top: 14px }
+
+.instalar ol { list-style: none; padding: 0; margin-top: 44px; counter-reset: paso }
+.instalar li { counter-increment: paso; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 10px clamp(28px, 4vw, 64px); padding-block: 30px; border-top: 1px solid var(--linea) }
+.instalar h3 { grid-row: span 4 } .instalar h3::before { content: counter(paso) ". "; color: var(--azul) }
+.instalar li > :not(h3) { grid-column: 2; max-width: 46em }
+.orden { position: relative; background: var(--tinta); color: #E6F1FB; border-radius: 12px; padding: 18px 20px; margin-block: 8px; max-width: none !important; min-width: 0 }
+.orden pre { white-space: pre-wrap; overflow-wrap: anywhere } .orden button { font: 700 16px/1 "Source Sans 3", system-ui, sans-serif; margin-top: 12px; padding: 12px 18px; border: 0; border-radius: 8px; background: #fff; color: var(--tinta); cursor: pointer }
+
+.dudas { padding-top: var(--aire) } .dudas h2 { margin-bottom: 36px }
+details { border-top: 1px solid var(--linea) } details:last-child { border-bottom: 1px solid var(--linea) }
+summary { cursor: pointer; font-weight: 700; font-size: 21px; padding-block: 20px } details p { max-width: 44em; padding-bottom: 26px }
+
+.cierre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px 48px; padding-block: var(--aire) }
+footer { padding-block: 32px 48px; font-size: 16px; color: var(--suave); border-top: 1px solid var(--linea) } footer p { max-width: 60em } footer p + p { margin-top: 8px }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cuenta i { animation: crece .55s cubic-bezier(.2, .8, .2, 1) backwards }
+  .cuenta div:nth-child(2) i { animation-delay: .3s } .cuenta div:nth-child(3) i { animation-delay: .55s } .cuenta div:nth-child(4) i { animation-delay: .75s } .cuenta div:nth-child(5) i { animation-delay: 1s }
+}
+@keyframes crece { from { transform: scaleX(0) } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .boton { transition: none } }
+
+@media (max-width: 860px) {
+  body { font-size: 18px }
+  .portada, .charla, .responde article, .instalar li { grid-template-columns: minmax(0, 1fr) }
+  .instalar li > :not(h3) { grid-column: 1 } .instalar h3 { grid-row: auto }
+  nav a:not(:last-child) { display: none }
+  .barra::before { height: 1100px }
+}
+@media (max-width: 480px) { .boton { width: 100%; text-align: center } .acciones .link { width: 100%; text-align: center } }

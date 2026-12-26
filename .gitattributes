@@ -5,3 +5,4 @@
 *.ico binary
 Cargo.lock linguist-generated
 web/mapa/* linguist-generated
+*.webp binary
