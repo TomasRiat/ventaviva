@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Ventaviva",
+  "mainBinaryName": "ventaviva",
+  "version": "0.1.0",
+  "identifier": "io.github.tomasriat.ventaviva",
+  "build": { "frontendDist": "http://localhost:3118" },
+  "app": { "windows": [], "security": { "csp": null } },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["iconos/icono.png", "iconos/icono.ico"],
+    "publisher": "Ventaviva",
+    "shortDescription": "Ventas reales, gasto en anuncios y qué conviene tocar",
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": { "installMode": "currentUser", "languages": ["Spanish"], "installerIcon": "iconos/icono.ico" }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+/* Aspecto general del panel (se carga después de index.html): menú lateral, encabezado y jerarquía de tarjetas. */
+:root { --bg: #EEF2F7; --radio: 14px; --sombra: 0 1px 2px rgb(11 31 58 / .05), 0 6px 20px rgb(11 31 58 / .05); --lado: #0B1F3A }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #081120; --panel: #0F1D33; --line: #1E3250; --sombra: none; --lado: #0B1729 } }
+:root[data-theme="dark"] { --bg: #081120; --panel: #0F1D33; --line: #1E3250; --sombra: none; --lado: #0B1729 }
+
+.app { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh }
+.lado { background: var(--lado); color: #fff; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 22px; padding: 20px 12px; overflow-y: auto }
+.lado .marca { background: none; padding: 0 8px; flex-wrap: nowrap; align-items: center }
+.lado .marca h1 { font-size: 21px; line-height: 1 } .lado .marca span { font-size: 11px }
+.sello { flex: none; width: 42px; height: 42px; fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round }
+.sello circle { fill: var(--cel); stroke: none }
+.lado .tabs { flex-direction: column; border: 0; overflow: visible; gap: 2px }
+.lado .tabs button { display: flex; align-items: center; gap: 12px; color: #A9BBD3; border: 0; margin: 0; border-radius: 10px; padding: 10px 12px; text-align: left; font-weight: 600 }
+.lado .tabs button:hover { background: rgb(255 255 255 / .06); color: #fff }
+.lado .tabs button[aria-selected="true"] { background: rgb(63 180 230 / .16); color: #fff }
+.lado .tabs svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round }
+.lado .tabs button[aria-selected="true"] svg { color: var(--cel) }
+.corte { height: 1px; background: rgb(255 255 255 / .1); margin: 10px 12px }
+
+.wrap { width: 100%; max-width: 1360px; margin: 0; padding: 26px 32px 64px; gap: 20px; align-content: start }
+.cima { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap }
+.cima h2 { margin: 0; font: 400 40px/1 var(--display); letter-spacing: .02em } .cima span { color: var(--muted) }
+.pila, .grid2 { gap: 20px } .kpis { gap: 14px }
+.panel, .kpi { border-radius: var(--radio); box-shadow: var(--sombra) }
+.panel { padding: 20px 22px; gap: 14px } .panel h2 { font-size: 26px; line-height: 1.100 }
+.kpi { padding: 16px 18px; gap: 6px; align-content: start } .kpi .l { font-size: 13px; letter-spacing: 0; text-transform: none; font-weight: 600 } .kpi .v { font-size: 38px }
+.fila, .pub, .msg, .col, .idea { border-radius: 12px } .fila:hover, .pub:hover { border-color: var(--cel) }
+.chip { padding: 3px 10px }
+button.b { border-radius: 10px; padding: 10px 16px; transition: background-color .15s, border-color .15s } button.b:not(:disabled):hover { background: var(--navy-2) } button.b.sec:not(:disabled):hover { background: var(--cel-claro); border-color: var(--cel) } button.b:disabled { opacity: .6; cursor: default }
+input, select, textarea { border-radius: 10px; padding: 10px 12px }
+th { text-transform: none; letter-spacing: 0; font-size: 13px; vertical-align: bottom } th, td { padding: 11px 10px } tbody tr:last-child td { border-bottom: 0 } tbody tr:hover td { background: var(--bg) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) button.b:not(.sec):not(.cel) { background: #1D5F8C } }
+
+@media (max-width: 900px) {
+  .app { display: block }
+  .lado { height: auto; z-index: 5; padding: 10px 12px 6px; gap: 8px }
+  .sello { width: 32px; height: 32px } .lado .marca span { display: none }
+  .lado .tabs { flex-direction: row; overflow-x: auto; scrollbar-width: none } .lado .tabs button { padding: 8px 10px; gap: 8px } .corte { display: none }
+  .wrap { padding: 16px 14px 48px } .cima h2 { font-size: 32px } .panel { padding: 16px } .grid2, .consejos { grid-template-columns: minmax(0, 1fr) !important }
+}
+td.n, th.n { white-space: nowrap }

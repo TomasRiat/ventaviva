@@ -1,0 +1,7 @@
+/target
+/gen
+node_modules
+*.db
+*.db-shm
+*.db-wal
+*.json.gz

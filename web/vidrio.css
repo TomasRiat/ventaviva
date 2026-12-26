@@ -1,0 +1,90 @@
+/* Aspecto de vidrio y animaciones. Se carga último: para volver al diseño anterior, sacar vidrio.css y animar.js de index.html. */
+:root {
+  --bg: #E8EFF8; --fondo: #E8EFF8; --luz-1: rgba(63, 180, 230, .42); --luz-2: rgba(124, 108, 240, .26); --luz-3: rgba(40, 190, 165, .24);
+  --vidrio: linear-gradient(155deg, rgba(255, 255, 255, .84), rgba(255, 255, 255, .60)); --vidrio-solido: rgba(250, 252, 255, .97);
+  --filo: rgba(255, 255, 255, .95); --borde: rgba(20, 50, 95, .11); --hueco: rgba(20, 60, 115, .055); --hueco-2: rgba(20, 60, 115, .10);
+  --sombra: 0 1px 1px rgba(15, 40, 80, .04), 0 12px 32px -12px rgba(15, 40, 80, .18); --foco: rgba(63, 180, 230, .16);
+  --line: rgba(20, 50, 95, .13); --lado-vidrio: linear-gradient(165deg, rgba(14, 40, 76, .96), rgba(9, 26, 52, .94)); --salida: cubic-bezier(.2, .8, .2, 1) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0A1424; --fondo: #050A15; --luz-1: rgba(38, 132, 205, .42); --luz-2: rgba(98, 78, 220, .32); --luz-3: rgba(18, 150, 140, .24);
+  --vidrio: linear-gradient(155deg, rgba(150, 195, 255, .115), rgba(120, 165, 235, .045)); --vidrio-solido: rgba(14, 26, 47, .96);
+  --filo: rgba(210, 232, 255, .17); --borde: rgba(150, 190, 245, .14); --hueco: rgba(150, 190, 245, .065); --hueco-2: rgba(150, 190, 245, .12);
+  --sombra: 0 18px 44px -18px rgba(0, 0, 0, .6); --foco: rgba(90, 185, 245, .13); --line: rgba(150, 190, 245, .15);
+  --lado-vidrio: linear-gradient(165deg, rgba(150, 195, 255, .10), rgba(120, 165, 235, .035)) } }
+:root[data-theme="dark"] {
+  --bg: #0A1424; --fondo: #050A15; --luz-1: rgba(38, 132, 205, .42); --luz-2: rgba(98, 78, 220, .32); --luz-3: rgba(18, 150, 140, .24);
+  --vidrio: linear-gradient(155deg, rgba(150, 195, 255, .115), rgba(120, 165, 235, .045)); --vidrio-solido: rgba(14, 26, 47, .96);
+  --filo: rgba(210, 232, 255, .17); --borde: rgba(150, 190, 245, .14); --hueco: rgba(150, 190, 245, .065); --hueco-2: rgba(150, 190, 245, .12);
+  --sombra: 0 18px 44px -18px rgba(0, 0, 0, .6); --foco: rgba(90, 185, 245, .13); --line: rgba(150, 190, 245, .15);
+  --lado-vidrio: linear-gradient(165deg, rgba(150, 195, 255, .10), rgba(120, 165, 235, .035)) }
+
+/* ---- fondo con luces: quietas y sin desenfoque. Moverlas obliga a redibujar toda la pantalla sin parar */
+html { background: var(--fondo) } body { background: none }
+.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--fondo); pointer-events: none }
+.fondo i { position: absolute; width: 95vmax; height: 95vmax; border-radius: 50%; background: radial-gradient(closest-side, var(--c), transparent) }
+.fondo i:nth-child(1) { --c: var(--luz-1); left: -30vmax; top: -45vmax } .fondo i:nth-child(2) { --c: var(--luz-2); right: -35vmax; top: -18vmax } .fondo i:nth-child(3) { --c: var(--luz-3); left: 12vmax; bottom: -62vmax }
+
+/* ---- superficies */
+.panel, .kpi { position: relative; isolation: isolate; background: var(--vidrio); border: 1px solid var(--borde); border-radius: 20px; box-shadow: inset 0 1px 0 var(--filo), var(--sombra) }
+.kpi::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0), var(--foco), transparent 70%) }
+.consejo, .fila, .pub, .msg, .col, .idea, .vid, .tabla .detalle { background: var(--hueco); border-color: var(--borde) } .consejo { border: 1px solid var(--borde); border-radius: 16px } .consejo .b { background: var(--hueco) }
+.objetivo { background: var(--hueco) !important; border: 1px solid var(--borde); border-radius: 18px } .bb, .meter { background: var(--hueco-2) }
+.msg pre, .pub details pre { background: var(--hueco) } .marco { background: var(--hueco); border: 1px solid var(--borde); border-radius: 16px }
+.tabla tbody tr { transition: background-color .15s } tbody tr:hover td { background: none } .tabla tbody tr:hover { background: var(--hueco) } tbody tr.abierta > td { background: var(--hueco) }
+.zoom button, .seg2 { background: var(--hueco); border-color: var(--borde) } .metricas button:not([aria-pressed="true"]):hover, .zonas button:hover { background: var(--hueco-2) }
+input, select, textarea { background: var(--hueco); border-color: var(--borde) } select option { background: var(--panel); color: var(--fg) }
+.globo { background: var(--vidrio-solido); border-color: var(--borde); border-radius: 14px; box-shadow: inset 0 1px 0 var(--filo), 0 16px 40px -12px rgba(0, 0, 0, .45) }
+.aro { stroke: var(--hueco-2) } .calor td, .calor tbody tr:hover td { background: color-mix(in oklab, var(--hueco-2), var(--m-alto) var(--q)) }
+button.b { border-radius: 12px; transition: transform .16s var(--salida), background-color .15s, border-color .15s } button.b.sec { background: var(--hueco); border-color: var(--borde) }
+button.b:not(.sec):not(.cel) { background: linear-gradient(180deg, #2A95D3, #1B76B4) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28) } button.b:not(.sec):not(.cel):not(:disabled):hover { filter: brightness(1.08) }
+button.b:not(:disabled):active, .seg2 button:active, .metricas button:active, .zoom button:active, .zonas button:active { transform: scale(.96) }
+.seg2 button, .metricas button { transition: background-color .2s, color .2s, transform .16s var(--salida) } .seg2 button[aria-pressed="true"], .metricas button[aria-pressed="true"] { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28) }
+
+/* ---- menú y encabezado */
+.wrap { display: flex; flex-direction: column } .wrap > * { min-width: 0 }
+.galeria .pieza, .consejo { content-visibility: auto; contain-intrinsic-size: auto 330px }  /* lo que no se ve no se dibuja */
+.lado .tabs { position: relative } .lado .tabs button { position: relative; transition: color .2s }
+.lado .tabs button[aria-selected="true"] { background: none }
+.guia { position: absolute; left: 0; top: 0; border-radius: 12px; pointer-events: none; background: linear-gradient(120deg, rgba(63, 180, 230, .34), rgba(63, 180, 230, .13)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20), inset 0 0 0 1px rgba(110, 200, 245, .20) }
+.lado .tabs svg { transition: transform .3s var(--salida) }
+@media (min-width: 901px) {
+  .app { grid-template-columns: 264px minmax(0, 1fr) }
+  .lado { top: 14px; height: calc(100vh - 28px); margin: 14px 0 14px 14px; border-radius: 24px; background: var(--lado-vidrio); border: 1px solid var(--borde); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), var(--sombra) }
+  .cima { position: sticky; top: 14px; z-index: 6; align-items: center; margin-top: -12px; padding: 12px 14px 12px 22px; border-radius: 20px; background: var(--vidrio-solido); border: 1px solid var(--borde); box-shadow: inset 0 1px 0 var(--filo), var(--sombra) }
+  .cima h2 { font-size: 34px }
+}
+@media (max-width: 900px) {
+  .lado { background: rgba(9, 26, 52, .97); border-radius: 0 0 20px 20px } .panel, .kpi { border-radius: 16px; box-shadow: inset 0 1px 0 var(--filo) }
+  .globo { background: var(--panel) }
+}
+
+/* ---- al pasar el mouse */
+@media (hover: hover) {
+  .kpi:hover::before { opacity: 1 }
+  .kpi, .consejo { transition: transform .35s var(--salida), border-color .25s } .kpi:hover { transform: translateY(-4px); border-color: rgba(90, 185, 245, .45) } .consejo:hover { transform: translateY(-3px) }
+  .lado .tabs button:hover { background: none } .lado .tabs button:hover svg { transform: scale(1.14) }
+}
+
+/* ---- entradas: solo al abrir una sección o cambiar el período */
+@media (prefers-reduced-motion: no-preference) {
+  .guia { transition: transform .45s var(--salida) }
+  .entra > * { animation: subir .26s var(--salida) backwards; animation-delay: calc(min(var(--i, 0), 5) * 22ms) }
+  .entra .kpis > *, .entra .grid3 > *, .entra .grid-tiendas > *, .entra .consejos > * { animation: subir .24s var(--salida) backwards; animation-delay: calc(20ms + min(var(--j, 0), 6) * 16ms) }
+  .entra .bb i { transform-origin: left; animation: ancho .4s var(--salida) .08s backwards } .entra .embudo i { transform-origin: bottom; animation: alto .38s var(--salida) .08s backwards }
+  .entra .graf svg path { transform-box: fill-box; transform-origin: bottom; animation: alto .36s var(--salida) backwards; animation-delay: calc(40ms + min(var(--k, 0), 30) * 5ms) }
+  .entra .burbuja { transform-box: fill-box; transform-origin: center; animation: brotar .5s var(--salida) .2s backwards } .entra .aro.lleno { animation: aro 1.1s var(--salida) .15s backwards }
+  .entra .tend { animation: correr .9s var(--salida) .25s backwards }
+  .cambio { animation: cambio 1.6s ease-out }
+}
+@media (prefers-reduced-motion: reduce) { .kpi, .consejo, .lado .tabs svg, button.b { transition: none } .kpi:hover, .consejo:hover { transform: none } }
+@keyframes subir { from { opacity: 0; transform: translateY(10px) } }
+@keyframes ancho { from { transform: scaleX(0) } }
+@keyframes alto { from { transform: scaleY(0) } }
+@keyframes brotar { from { transform: scale(0) } }
+@keyframes correr { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+@keyframes aro { from { stroke-dasharray: 0 400 } }
+@keyframes cambio { 0%, 30% { color: var(--ok) } }
+.calor td, .calor th { vertical-align: middle }
+@media (min-width: 1250px) { .kpis.seis { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px } .kpis.seis .kpi { padding: 16px 15px } .kpis.seis .kpi .v { font-size: 34px } .kpis.seis .kpi .l { min-height: 2.800em } }
+@media (min-width: 701px) and (max-width: 1249px) { .kpis.seis { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+@media (min-width: 1700px) { .wrap { max-width: 1680px; padding-right: 32px } .portada { grid-template-columns: minmax(0, 1fr) 480px } }
