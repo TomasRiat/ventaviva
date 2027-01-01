@@ -16,7 +16,7 @@ tauri-plugin-single-instance = "2"
 axum = "0.8"
 tokio = { version = "1", features = ["rt-multi-thread", "net", "macros"] }
 tower = { version = "0.5", features = ["util"] }
-tower-http = { version = "0.6", features = ["fs", "compression-gzip"] }
+tower-http = { version = "0.7", features = ["fs", "compression-gzip"] }
 rusqlite = { version = "0.44", features = ["bundled", "backup"] }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 chrono = "0.4"
@@ -24,7 +24,7 @@ regex = "1"
 flate2 = "1"
 include_dir = "0.7"
 mime_guess = "2"
-reqwest = { version = "0.12", default-features = false, features = ["blocking", "native-tls", "json"] }
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "native-tls", "json"] }
 unicode-normalization = "0.1"
 percent-encoding = "2"
 
